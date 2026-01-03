@@ -9,7 +9,7 @@ export PYTHON=python3
 export PENV=$(pwd)/venv
 $PYTHON -m venv $PENV
 source $PENV/bin/activate
-pip3 install --upgrade pip
-pip3 install numpy
-pip3 install torch
-deactivate
+pip3 install --upgrade pip -i https://pypi.tuna.tsinghua.edu.cn/simple --timeout 100
+pip3 install numpy -i https://pypi.tuna.tsinghua.edu.cn/simple --timeout 100
+pip3 install torch -i https://pypi.tuna.tsinghua.edu.cn/simple --timeout 100
+deactivate -i https://pypi.tuna.tsinghua.edu.cn/simple --timeout 100

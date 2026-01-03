@@ -1,0 +1,22 @@
+# Bender / dependencies
+.bender/
+vendor/
+
+# Python junk
+__pycache__/
+*.pyc
+venv/
+
+# Build artifacts
+build/
+sw/build/
+obj_dir/
+*.vcd
+
+# Verilator
+target/sim/verilator/obj_dir/
+target/sim/verilator/*.vcd
+
+# Rust installer
+scripts/rustup-init.sh
+
