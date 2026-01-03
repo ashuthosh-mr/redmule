@@ -16,6 +16,22 @@
 #include "z_output.h"
 #include "golden.h"
 
+unsigned int read_cycles(void)
+{
+  unsigned int cycles;
+  asm volatile ("rdcycle %0" : "=r" (cycles));
+  return cycles;
+}
+uint64_t get_mcycle(void) {
+	
+	uint32_t mcycle, mcycleh;
+
+	// get mcycle and mcycleh
+	asm("csrr %0, mcycle" : "=r"(mcycle));
+	asm("csrr %0, mcycleh": "=r"(mcycleh));
+
+	return ((uint64_t)mcycleh << 32) | mcycle;
+}
 int main() {
 
   uint16_t m_size = M_SIZE;
@@ -107,10 +123,11 @@ int main() {
 
   // Start RedMulE operation and sleeping until the end of computation
   printf("Triggering accelerator and going to sleep...\n");
+  printf("start: %d\n", get_mcycle());
   hwpe_trigger_job();
 
   asm volatile("wfi" ::: "memory");
-
+  printf("end: %d\n", read_cycles());
   // At the end of accelerator's computation, we resume and check on results
   printf("Resumed!\n");
 
